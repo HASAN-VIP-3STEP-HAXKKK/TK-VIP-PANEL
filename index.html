@@ -1,0 +1,87 @@
+<html lang="en"> 
+<head> 
+    <meta charset="UTF-8"> 
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+    <title> 『⚜ EYAMIM TK CLUB VIP 2.9 ⚜』 </title> 
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet"> 
+    <style> 
+        body, html { margin: 0; padding: 0; height: 100%; overflow: hidden; font-family: 'Arial', sans-serif; } 
+        iframe { width: 100%; height: 100%; border: none; } 
+        #predictionBox { position: fixed; bottom: 20px; right: 20px; background: rgba(0, 0, 0, 0.85); backdrop-filter: blur(15px); padding: 15px; border-radius: 15px; color: #fff; width: 200px; text-align: center; border: 2px solid #39ff14; z-index: 99999; cursor: move; user-select: none; transition: transform 0.3s ease; font-family: 'Orbitron', sans-serif; } 
+        .boss-image { width: 90px; height: auto; border-radius: 10px; margin-bottom: 8px; border: 2px solid #39ff14; } 
+        #bsText { font-size: 24px; font-weight: 700; margin-bottom: 5px; text-transform: uppercase; } 
+        #numberText { font-size: 34px; font-weight: 900; margin-bottom: 8px; } 
+        #loginForm input { width: 90%; padding: 8px; border-radius: 8px; border: 1px solid #39ff14; margin-bottom: 10px; text-align: center; background: rgba(0,0,0,0.3); color: #fff; } 
+        #loginBtn, #smallModeBtn { width: 90%; padding: 8px; border-radius: 8px; border: none; background: linear-gradient(45deg, #39ff14, #00ffff); font-weight: bold; cursor: pointer; margin-top: 5px; } 
+    </style> 
+</head> 
+<body> 
+    <iframe src="https://tkclub2.com/#/register?invitationCode=43385221392"></iframe> 
+    
+    <div id="predictionBox"> 
+        <div id="loginForm"> 
+            <input type="password" id="passwordInput" placeholder="Enter Password"> 
+            <br><button id="loginBtn"> Login </button> 
+        </div> 
+        <div id="predictionUI" style="display:none;"> 
+            <div style="color: #39ff14; font-weight: 900; margin-bottom: 8px;"> 『 𝗝𝗫 𝗧𝗔𝗥𝗜𝗞𝗨𝗟 𝗩𝗜𝗣 』 </div> 
+            <img src="https://firebasestorage.googleapis.com/v0/b/buzz-bazar.appspot.com/o/IMAGE%2F1000096467.jpg?alt=media&token=b62210ec-cd93-4390-9776-e291d92314be" class="boss-image"> 
+            <div id="bsText"> BIG </div> 
+            <div id="numberText"> 5 </div> 
+            <div id="periodText" style="font-size: 10px; margin-bottom:5px;">Period: ----</div>
+            <button id="smallModeBtn">Small Mode</button>
+        </div> 
+    </div> 
+
+    <script> 
+        const box = document.getElementById("predictionBox");
+        
+        // লগইন লজিক
+        document.getElementById("loginBtn").addEventListener("click", () => { 
+            if(document.getElementById("passwordInput").value === "EYAMIMTKCLUBVIP159357"){ 
+                document.getElementById("loginForm").style.display = "none"; 
+                document.getElementById("predictionUI").style.display = "block"; 
+                startEngine();
+            } else { alert("Invalid Password!"); } 
+        }); 
+
+        // সিগনাল ও পিরিয়ড লজিক
+        function startEngine() {
+            setInterval(() => {
+                const n = new Date();
+                const s = n.getSeconds();
+                const min = n.getMinutes();
+                const h = n.getHours();
+                const date = n.getFullYear() + String(n.getMonth() + 1).padStart(2, "0") + String(n.getDate()).padStart(2, "0");
+                const idx = (h * 60 + min) * 2 + (s >= 30 ? 1 : 0) + 1;
+                
+                document.getElementById("periodText").innerText = "Period: " + date + "30" + String(idx).padStart(4, "0");
+                
+                // সিগনাল লজিক: পিরিয়ড নম্বর দিয়ে সিগনাল তৈরি
+                const r = (idx % 2 === 0) ? "SMALL" : "BIG";
+                document.getElementById("bsText").innerText = r;
+                document.getElementById("bsText").style.color = r === "BIG" ? "#39ff14" : "#ff0040";
+            }, 1000);
+        }
+
+        // Small Mode লজিক
+        let isSmall = false;
+        document.getElementById("smallModeBtn").addEventListener("click", () => {
+            isSmall = !isSmall;
+            box.style.transform = isSmall ? "scale(0.6)" : "scale(1)";
+        });
+
+        // ড্র্যাগ লজিক (মাউস ও টাচ)
+        let isDragging = false, xOffset = 0, yOffset = 0;
+        function dragStart(e) { isDragging = true; let c = e.clientX || e.touches[0].clientX; let cy = e.clientY || e.touches[0].clientY; xOffset = c - box.offsetLeft; yOffset = cy - box.offsetTop; }
+        function dragMove(e) { if (isDragging) { let c = e.clientX || e.touches[0].clientX; let cy = e.clientY || e.touches[0].clientY; box.style.left = (c - xOffset) + "px"; box.style.top = (cy - yOffset) + "px"; box.style.bottom = "auto"; box.style.right = "auto"; } }
+        
+        box.addEventListener("mousedown", dragStart);
+        document.addEventListener("mousemove", dragMove);
+        document.addEventListener("mouseup", () => isDragging = false);
+        box.addEventListener("touchstart", dragStart);
+        document.addEventListener("touchmove", dragMove);
+        document.addEventListener("touchend", () => isDragging = false);
+    </script> 
+</body> 
+</html>
